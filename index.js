@@ -101,5 +101,5 @@ app.use((req, res) => {
 })
 
 app.listen(PORT, () => {
-    console.log(`App is running on http://localhost:${PORT} in ${MODE}`);
+    console.log(`App is running on http://localhost:${PORT} in ${MODE} mode`);
 });
