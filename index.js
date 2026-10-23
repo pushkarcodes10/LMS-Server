@@ -38,10 +38,6 @@ const limiter = rateLimit({
 });
 
 app.use(helmet());
-app.use(mongoSanitize());
-app.use(hpp())
-app.use("/api", limiter);
-app.use(cookieParser())
 
 // CORS configuration
 app.use(cors({
@@ -57,11 +53,7 @@ app.use(cors({
         "Origin",
         "Accept",
     ],
-}))
-
-app.get('/', (req, res) => {
-    res.send("Hello World")
-});
+}));
 
 if (process.env.NODE_ENV === "devlopment") {
   app.use(
@@ -81,24 +73,45 @@ if (process.env.NODE_ENV === "devlopment") {
   );
 }
 
-app.use(express.json({limit: '10kb'}))
-app.use(express.urlencoded({ extended: true, limit: '10kb'}))
+app.use(express.json({ limit: '10kb' }));
+app.use(express.urlencoded({ extended: true, limit: '10kb' }));
+app.use(cookieParser());
 
-app.use((err, req, res, next) => {
-    console.error(err.stack)
-    res.status(err.status || 500).json({
-        status: 'error',
-        message: err.message || "Internal Server Error",
-        ...(process.env.NODE_ENV === "devlopment" && {stack: err.stack})
-    })
-})
+app.use((req, res, next) => {
+  if (req.query) {
+    Object.defineProperty(req, 'query', {
+      value: { ...req.query },
+      writable: true,
+      configurable: true,
+      enumerable: true,
+    });
+  }
+  next();
+});
+
+app.use(mongoSanitize());
+app.use(hpp());
+app.use("/api", limiter);
+
+app.get('/', (req, res) => {
+    res.send("Hello World");
+});
 
 app.use((req, res) => {
     res.status(404).json({
         status: "error",
         message: "Page not found !!!"
-    })
-})
+    });
+});
+
+app.use((err, req, res, next) => {
+    console.error(err.stack);
+    res.status(err.status || 500).json({
+        status: 'error',
+        message: err.message || "Internal Server Error",
+        ...(process.env.NODE_ENV === "devlopment" && { stack: err.stack })
+    });
+});
 
 app.listen(PORT, () => {
     console.log(`App is running on http://localhost:${PORT} in ${MODE} mode`);
