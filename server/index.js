@@ -8,6 +8,7 @@ import mongoSanitize from "express-mongo-sanitize"
 import hpp from "hpp"
 import cookieParser from "cookie-parser";
 import cors from "cors"
+import {checkHealth} from "./routes/health.route.js";
 
 const app = express();
 
@@ -96,6 +97,10 @@ app.use("/api", limiter);
 app.get('/', (req, res) => {
     res.send("Hello World");
 });
+
+//API Routes
+
+app.use("/health", checkHealth)
 
 app.use((req, res) => {
     res.status(404).json({
