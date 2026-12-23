@@ -1,5 +1,5 @@
 import express from "express";
-import { createUserAccount, authenticateUser, signOutUser, getCurrentUserProfile, updateUserProfile } from "../controllers/user.controller.js";
+import { createUserAccount, authenticateUser, signOutUser, getCurrentUserProfile, updateUserProfile, deleteUserAccount } from "../controllers/user.controller.js";
 import { isAuthenticated } from "../middleware/auth.middleware.js"
 import upload from "../utils/multer.js"
 import { validateSignin, validateSignUp } from "../middleware/validation-middleware.js";
@@ -22,5 +22,7 @@ router.patch("/change-password",
     validatePasswordChange,
     changeUserPassword
 );
+
+router.delete('/account', isAuthenticated, deleteUserAccount)
 
 export default router;
