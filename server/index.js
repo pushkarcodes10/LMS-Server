@@ -9,6 +9,7 @@ import hpp from "hpp"
 import cookieParser from "cookie-parser";
 import cors from "cors"
 import healthRouter from "./routes/health.route.js";
+import userRouter from "./routes/user.route.js";
 
 const app = express();
 
@@ -100,7 +101,8 @@ app.get('/', (req, res) => {
 
 //API Routes
 
-app.use("/api/health", healthRouter);
+app.use("/health", healthRouter);
+app.use("/api/v1/user", userRouter);
 
 app.use((req, res) => {
     res.status(404).json({
