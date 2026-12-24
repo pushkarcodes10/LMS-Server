@@ -16,6 +16,6 @@ export const catchAsync = (fn) => {
 }
 
 export const handleJWTError = () => {
-    new AppERror('Invalid token, Please login agin', 401)
+    return new ApiError('Invalid token, Please login agin', 401)
 }
 
