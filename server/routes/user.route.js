@@ -3,10 +3,7 @@ import { createUserAccount, authenticateUser, signOutUser, getCurrentUserProfile
 import { isAuthenticated } from "../middleware/auth.middleware.js"
 import upload from "../utils/multer.js"
 import { validateSignin, validateSignUp } from "../middleware/validation-middleware.js";
-import { changeUserPassword } from "../../../../Practice-Codes/server-solution/controllers/user.controller.js";
-import { isAuthenticated } from "../../../../Practice-Codes/server-solution/middleware/auth.middleware.js";
-import { validatePasswordChange } from "../../../../Practice-Codes/server-solution/middleware/validation.middleware.js";
-import { router } from "../../../../Practice-Codes/server-solution/routes/user.route.js";
+import { validatePasswordChange } from "../middleware/validation-middleware.js";
 
 const router = express.Router();
 
@@ -20,7 +17,7 @@ router.patch("/profile", isAuthenticated, upload.single("avatar"), updateUserPro
 router.patch("/change-password",
     isAuthenticated,
     validatePasswordChange,
-    changeUserPassword
+    authenticateUser
 );
 
 router.delete('/account', isAuthenticated, deleteUserAccount)

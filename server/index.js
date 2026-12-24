@@ -13,8 +13,8 @@ import userRouter from "./routes/user.route.js";
 
 const app = express();
 
-const PORT = process.env.PORT;
-const MODE = process.env.NODE_ENV
+const PORT = process.env.PORT || 8000;
+const MODE = process.env.NODE_ENV || "development";
 const morganFormat = ":method :url :status :response-time ms";
 
 const windowMs = 15 * 60 * 1000;
@@ -57,7 +57,7 @@ app.use(cors({
     ],
 }));
 
-if (process.env.NODE_ENV === "devlopment") {
+if (MODE === "development") {
   app.use(
     morgan(morganFormat, {
       stream: {
@@ -116,7 +116,7 @@ app.use((err, req, res, next) => {
     res.status(err.status || 500).json({
         status: 'error',
         message: err.message || "Internal Server Error",
-        ...(process.env.NODE_ENV === "devlopment" && { stack: err.stack })
+        ...(MODE === "development" && { stack: err.stack })
     });
 });
 
