@@ -74,12 +74,12 @@ const userSchema = new mongoose.Schema(
   }
 );
 
-  userSchema.pre('save', async function(next) {
-    if (this.isModified("password")) {
-        return next();
+  userSchema.pre('save', async function() {
+    if (!this.isModified("password")) {
+      return;
     }
-    this.password = await bcrypt.hash(this.password, 12)
-    next();
+
+    this.password = await bcrypt.hash(this.password, 12);
   });
 
   userSchema.methods.comparePassword = async function (enteredPassword) {
@@ -97,7 +97,7 @@ const userSchema = new mongoose.Schema(
 
   userSchema.methods.updateLastActive = function() {
     this.lastActive = Date.now()
-    return this.lastActive({ validateBeforeSave: false });
+    return this.save({ validateBeforeSave: false });
   }
 
     userSchema.virtual('totalEnrolledCourses').get(function() {

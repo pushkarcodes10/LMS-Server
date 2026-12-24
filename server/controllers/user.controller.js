@@ -25,14 +25,14 @@ export const createUserAccount = catchAsync(async (req, res) => {
 export const authenticateUser = catchAsync(async (req, res) => {
   const { email, password } = req.body;
 
-  const user = User.findOne({ email: email.toLowerCase() }).select("+password");
+  const user = await User.findOne({ email: email.toLowerCase() }).select("+password");
 
-  if (!user || (await user.comparePassword(password))) {
+  if (!user || !(await user.comparePassword(password))) {
     throw new ApiError("Invalid email or password", 401);
   }
 
   await user.updateLastActive();
-  generateToken(res, user, `WelcomeBAck ${user.name}`);
+  generateToken(res, user, `Welcome Back ${user.name}`);
 });
 
 export const signOutUser = catchAsync(async (req, res) => {

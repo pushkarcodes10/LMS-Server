@@ -10,6 +10,7 @@ import cookieParser from "cookie-parser";
 import cors from "cors"
 import healthRouter from "./routes/health.route.js";
 import userRouter from "./routes/user.route.js";
+import connectDB from "./database/db.js";
 
 const app = express();
 
@@ -119,6 +120,8 @@ app.use((err, req, res, next) => {
         ...(MODE === "development" && { stack: err.stack })
     });
 });
+
+await connectDB();
 
 app.listen(PORT, () => {
     console.log(`App is running on http://localhost:${PORT} in ${MODE} mode`);

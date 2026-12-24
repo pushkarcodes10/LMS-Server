@@ -72,7 +72,8 @@ export const validateSignUp = validate([
 ]);
 
 export const validateSignin = validate([
-    body('currentPassword')
+    commonValidations.email,
+    body('password')
         .notEmpty()
         .withMessage('Password is required')
 ]);
