@@ -1,5 +1,5 @@
 import express from "express";
-import { createUserAccount, authenticateUser, signOutUser, getCurrentUserProfile, updateUserProfile, deleteUserAccount } from "../controllers/user.controller.js";
+import { createUserAccount, authenticateUser, changePassword, signOutUser, getCurrentUserProfile, updateUserProfile, deleteUserAccount } from "../controllers/user.controller.js";
 import { isAuthenticated } from "../middleware/auth.middleware.js"
 import upload from "../utils/multer.js"
 import { validateSignin, validateSignUp } from "../middleware/validation-middleware.js";
@@ -17,7 +17,7 @@ router.patch("/profile", isAuthenticated, upload.single("avatar"), updateUserPro
 router.patch("/change-password",
     isAuthenticated,
     validatePasswordChange,
-    authenticateUser
+    changePassword
 );
 
 router.delete('/account', isAuthenticated, deleteUserAccount)

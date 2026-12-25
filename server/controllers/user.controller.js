@@ -1,4 +1,5 @@
 import { User } from "../models/user.model.js";
+import { Course } from "../models/course.model.js";
 import { ApiError, catchAsync } from "../middleware/error.middleware.js";
 import { generateToken } from "../utils/generateToken.js";
 import { deleteMediaFromCloudinary, uploadMedia } from "../utils/cloudinary.js";
@@ -35,6 +36,27 @@ export const authenticateUser = catchAsync(async (req, res) => {
   generateToken(res, user, `Welcome Back ${user.name}`);
 });
 
+export const changePassword = catchAsync(async (req, res) => {
+  const { currentPassword, newPassword } = req.body;
+  const user = await User.findById(req.id).select("+password");
+
+  if (!user) {
+    throw new ApiError("User not found", 404);
+  }
+
+  if (!(await user.comparePassword(currentPassword))) {
+    throw new ApiError("Current password is incorrect", 400);
+  }
+
+  user.password = newPassword;
+  await user.save();
+
+  res.status(200).json({
+    success: true,
+    message: "Password changed successfully",
+  });
+});
+
 export const signOutUser = catchAsync(async (req, res) => {
   res.cookie("token", "", { maxAge: 0 });
   res.status(200).json({
@@ -44,8 +66,9 @@ export const signOutUser = catchAsync(async (req, res) => {
 });
 
 export const getCurrentUserProfile = catchAsync(async (req, res) => {
-  const user = User.findById(req.id).populate({
+  const user = await User.findById(req.id).populate({
     path: "enrolledCourses.course",
+    model: Course,
     select: "title thumbnail description",
   });
 

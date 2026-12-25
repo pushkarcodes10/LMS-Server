@@ -85,6 +85,8 @@ export const validatePasswordChange = validate([
     body('newPassword')
         .notEmpty()
         .withMessage('New password is required')
+        .isLength({ min: 8 })
+        .withMessage('Password must be at least 8 characters long')
         .custom((value, { req }) => {
             if (value === req.body.currentPassword) {
                 throw new Error('New password must be different from current password');
